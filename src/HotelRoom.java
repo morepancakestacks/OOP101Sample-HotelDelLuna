@@ -6,6 +6,7 @@ public abstract class HotelRoom {
 
     public HotelRoom(int roomNumber, RoomType roomType,
                      double pricePerStay) {
+        System.out.println("Called from the parent class!!!");
         this.roomNumber = roomNumber;
         this.roomType = roomType;
         this.pricePerStay = pricePerStay;
@@ -33,7 +34,12 @@ public abstract class HotelRoom {
     }
 
 */
-    public abstract void displayFeatures();
+ /*   public void displayFeatures() {
+        System.out.println("General definition of features.");
+    }
+*/
+    // making the displayFeatures() abstract
+     public abstract void displayFeatures();
 
 
     public void displayDetails() {
