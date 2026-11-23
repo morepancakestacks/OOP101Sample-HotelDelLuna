@@ -1,4 +1,4 @@
-public abstract class HotelRoom implements Bookable, Maintainable, Reviewable {
+public abstract class HotelRoom implements Bookable, Reviewable, Maintainable {
     private int roomNumber;
     private RoomType roomType;
     private double pricePerStay;
@@ -16,7 +16,7 @@ public abstract class HotelRoom implements Bookable, Maintainable, Reviewable {
     public void bookRoom() {
         if (status == RoomStatus.AVAILABLE) {
             status = RoomStatus.OCCUPIED;
-            System.out.println("Room successfully booked!");
+            System.out.println(roomType + " Room successfully booked!");
         } else {
             System.out.println("Room is not available.");
         }
@@ -32,11 +32,13 @@ public abstract class HotelRoom implements Bookable, Maintainable, Reviewable {
         }
     }
 
+// from Maintainable
     @Override
     public void cleanRoom() {
         System.out.println("Cleaning the hotel room...");
     }
 
+// from Reviewable
     @Override
     public void reviewRoom() {
         System.out.println("Posting review for " + roomType + " " + roomNumber);

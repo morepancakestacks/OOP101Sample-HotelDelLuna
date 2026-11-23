@@ -1,4 +1,4 @@
-public class ConferenceHall implements Bookable, Maintainable, Reviewable {
+public class ConferenceHall implements Bookable, Reviewable, Maintainable {
     private String hallName;
     private boolean isBooked;
 
@@ -28,11 +28,13 @@ public class ConferenceHall implements Bookable, Maintainable, Reviewable {
         }
     }
 
+// from Maintainable
     @Override
     public void cleanRoom() {
         System.out.println("Cleaning the conference hall...");
     }
 
+// from Reviewable
     @Override
     public void reviewRoom() {
         System.out.println("Posting review for " + hallName);
