@@ -1,5 +1,4 @@
-public class ConferenceHall implements Bookable {
-
+public class ConferenceHall implements Bookable, Reviewable, Maintainable {
     private String hallName;
     private boolean isBooked;
 
@@ -8,6 +7,7 @@ public class ConferenceHall implements Bookable {
         this.isBooked = false;
     }
 
+// from Bookable Interface
     @Override
     public void bookRoom() {
         if (!isBooked) {
@@ -26,5 +26,17 @@ public class ConferenceHall implements Bookable {
         } else {
             System.out.println("No active booking.");
         }
+    }
+
+// from Maintainable
+    @Override
+    public void cleanRoom() {
+        System.out.println("Cleaning the conference hall...");
+    }
+
+// from Reviewable
+    @Override
+    public void reviewRoom() {
+        System.out.println("Posting review for " + hallName);
     }
 }
